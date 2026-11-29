@@ -1,0 +1,77 @@
+<div class="contenedor-contenido">
+    <h1 class="bg-primary p-2 rounded-2 text-white">Lista de Materias</h1>   
+
+    <div class="row g-2">
+        <div class="col-auto d-flex align-items-center mt-4 mb-2 p-0">
+            <h3 class="text-nowrap m-0 p-2 bg-primary bg-opacity-50 w-auto rounded-2">Primer Semestre</h3>
+            <button type="button" class="btn btn-primary w-auto ms-2" data-bs-toggle="modal" data-bs-target="#modalAddMateria" (click)="pasarValor(1)">
+                Agregar Materia
+            </button>
+        </div>          
+        <ng-container *ngFor="let materia of materias">
+            <div class="col-12 card" *ngIf="materia.nivel === 1">
+                <div class="p-1">
+                    <h3>{{materia.nombre}}</h3>
+                    <label>nivel: <strong>{{materia.nivel}}</strong></label>
+                </div>                
+            </div>
+        </ng-container> 
+        <div class="col-auto d-flex align-items-center mt-4 mb-2 p-0">
+            <h3 class="text-nowrap m-0 p-2 bg-primary bg-opacity-50 w-auto rounded-2">Segundo Semestre</h3>
+            <button type="button" class="btn btn-primary w-auto ms-2" data-bs-toggle="modal" data-bs-target="#modalAddMateria" (click)="pasarValor(2)">
+                Agregar Materia
+            </button>
+        </div>  
+        <ng-container *ngFor="let materia of materias">
+            <div class="col-12 card" *ngIf="materia.nivel === 2">
+                <div class="p-1">
+                    <h3>{{materia.nombre}}</h3>
+                    <label>nivel: <strong>{{materia.nivel}}</strong></label>
+                </div>   
+            </div>
+        </ng-container> 
+        <div class="col-auto d-flex align-items-center mt-4 mb-2 p-0">
+            <h3 class="text-nowrap m-0 p-2 bg-primary bg-opacity-50 w-auto rounded-2">Tercer Semestre</h3>
+            <button type="button" class="btn btn-primary w-auto ms-2" data-bs-toggle="modal" data-bs-target="#modalAddMateria" (click)="pasarValor(3)">
+                Agregar Materia
+            </button>
+        </div>  
+        <ng-container *ngFor="let materia of materias">
+            <div class="col-12 card" *ngIf="materia.nivel === 3">
+                <div class="p-1">
+                    <h3>{{materia.nombre}}</h3>
+                    <label>nivel: <strong>{{materia.nivel}}</strong></label>
+                </div>   
+            </div>
+        </ng-container>       
+    </div>
+
+     <!--Modal-->
+    <div class="modal fade" id="modalAddMateria" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalAddMateriaLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalAddMateriaLabel">Agregar Materia</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="limpiarValor()"></button>
+                </div>
+                <div class="modal-body">
+                    <!--Contenido-->
+                    <form action="">
+                        <div class="mb-3">
+                            <label for="Nombre" class="form-label">Nombre de la materia</label>
+                            <input type="text" class="form-control" id="Nombre" name="nombre" [(ngModel)]="nombreModal">
+                        </div>
+                        <div class="mb-3">
+                            <label for="Nivel" class="form-label">Nivel de la materia</label>
+                            <input type="number" class="form-control" id="Nivel" name="nivel" disabled="true" [(ngModel)]="valorModal">
+                        </div>
+                    </form>                                            
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="limpiarValor()">Cancelar</button>
+                    <button type="button" class="btn btn-primary" (click)="guardarCurso()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

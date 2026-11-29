@@ -1,0 +1,28 @@
+<div class="contenedor-contenido">
+    <div class="row flex-column align-items-center">
+        <div class="col-auto">
+            <h2 class="mt-2 p-2 bg-primary bg-opacity-50 rounded-2">{{ usuario1.nombre }}</h2>
+        </div>
+        <div class="col-auto mt-2">
+            <img class="icono" src="assets/svg/user.svg" alt="user">
+        </div>
+        <div class="col-auto row mb-2 flex-column align-items-center">
+            <label class="text-center p-1 text-secondary">ID: {{usuario1.id}}</label>
+            <label class="text-center p-1 text-secondary">Estado: 
+                <strong class="ms-2 p-1 rounded-2 text-white" [class]="usuario1.activo ? 'bg-success' : 'bg-danger'">
+                    {{usuario1.activo ? 'Activo' : 'Inactivo'}}
+                </strong>
+            </label>
+        </div>
+        <div class="col-auto mt-2 w-50 card flex-column align-items-center p-2">
+            <label class="w-100 text-start">Correo: {{usuario1.correo}}</label>
+            <p class="w-100 text-start m-0">Descripción: {{usuario1.descripcion}}</p>
+        </div>
+        <div class="col-auto">
+            <button class="btn mt-2" [ngClass]="!usuario1.activo ? 'btn-success' : 'btn-danger'"
+                (click)="cambiarEstado()">
+                {{!usuario1.activo ? 'Activar' : 'Inactivar'}}
+            </button>
+        </div>
+    </div>
+</div>

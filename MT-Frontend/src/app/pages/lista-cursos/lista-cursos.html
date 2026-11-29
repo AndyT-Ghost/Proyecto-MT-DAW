@@ -1,0 +1,22 @@
+<div class="contenedor-contenido">  
+    <div class="row align-items-start justify-content-center gap-4 text-nowrap">
+        <div class="col-2 card card-person p-2" *ngFor="let curso of cursos"
+            [class]="curso.estado ? 'bg-success bg-opacity-25':'bg-danger bg-opacity-25'">
+            <div class="text-balance bg-primary p-1 px-2 mb-2 rounded-2 w-100">
+                <h3 class="text-white">Curso: {{curso.nombre}}</h3>
+            </div>  
+            <label>Materias: </label>          
+            <ul class="w-100 mt-2">
+                <li class="text-pretty ms-2" *ngFor="let materia of curso.materias">{{materia.nombre}}</li>
+            </ul>
+            <div class="d-flex align-items-center">
+                <label>Curso: 
+                    <strong class="ms-1 p-1 rounded-2 text-white" [class]="curso.estado ? 'bg-success' : 'bg-danger'">
+                        {{curso.estado ? 'Cursado' : 'No cursado'}}
+                    </strong>
+                </label>
+                <button class="ms-1 btn btn-primary" (click)="cambiarEstado(curso)">Cambiar Estado</button>
+            </div>            
+        </div>
+    </div>    
+</div>
